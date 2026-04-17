@@ -6,10 +6,10 @@ import Card from "./components/Card";
 import "tailwindcss";
 
 function App() {
-  const [displayedImages, setDisplayedImages] = useState([]);
-  const [allImages, setAllImages] = useState([]);
+  const [displayedImages, setDisplayedImages] = useState<any[]>([]);
+  const [allImages, setAllImages] = useState<any[]>([]);
 
-  const handleSetImages = (fetchedImages) => {
+  const handleSetImages = (fetchedImages: any[]) => {
     setAllImages(fetchedImages);
     setDisplayedImages(fetchedImages.slice(0, 4));
   };

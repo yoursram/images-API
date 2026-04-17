@@ -6,7 +6,21 @@ import Card from "./components/Card";
 import "tailwindcss";
 
 function App() {
-  const [images, setImages] = useState([]);
+  const [displayedImages, setDisplayedImages] = useState([]);
+  const [allImages, setAllImages] = useState([]);
+
+  const handleSetImages = (fetchedImages) => {
+    setAllImages(fetchedImages);
+    setDisplayedImages(fetchedImages.slice(0, 4));
+  };
+
+  const handleLoadMore = () => {
+    const currentCount = displayedImages.length;
+    const newImages = allImages.slice(0, currentCount + 4);
+    setDisplayedImages(newImages);
+  };
+
+  const hasMore = displayedImages.length < allImages.length;
 
   return (
     <div className="min-h-screen bg-gray-100 flex flex-col items-center py-10 px-4">
@@ -15,12 +29,21 @@ function App() {
       </h1>
 
       <div className="w-full max-w-xl mb-6">
-        <Searchbar setImages={setImages} />
+        <Searchbar setImages={handleSetImages} />
       </div>
 
       <div className="w-full max-w-5xl">
-        <Card images={images} />
+        <Card images={displayedImages} />
       </div>
+
+      {hasMore && (
+        <button
+          onClick={handleLoadMore}
+          className="mt-8 px-6 py-3 bg-blue-600 text-white font-medium rounded-xl shadow hover:bg-blue-700 transition-all"
+        >
+          Load More
+        </button>
+      )}
     </div>
   );
 }
